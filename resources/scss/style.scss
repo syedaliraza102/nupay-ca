@@ -1,0 +1,597 @@
+html {
+  font-size: 14px; // instead of 16px
+}
+
+.field{
+    @apply bg-white h-[32px] px-[12px] py-[5px] text-sm border border-gray-300 rounded-md w-full focus:ring-0 focus:border-blue-600;
+}
+.label{
+    @apply mb-2;
+}
+.auth-btn-primary{
+    @apply bg-blue-600 w-full rounded-md font-bold h-[32px] text-center text-white hover:bg-blue-700;
+}
+
+@mixin simpleBadge{
+    &.success{
+        @apply bg-green-50 text-green-700 border-green-200;
+        &.hover{
+            @apply hover:bg-green-400;
+        }
+    }
+    &.danger{
+        @apply bg-red-50 text-red-700 border-red-200;
+    }
+    &.info{
+        @apply bg-blue-50 text-blue-700 border-blue-200;
+    }
+    &.warning{
+        @apply bg-orange-100 text-orange-700  border-orange-200;
+        &.hover{
+            @apply hover:bg-orange-700 hover:text-orange-100;
+        }
+    }
+    &.active{
+        @apply bg-blue-100 text-blue-800;
+    }
+    &.draft{
+        @apply bg-gray-100 text-gray-800;
+    }
+}
+
+@mixin newBadge{
+    @apply px-2 pt-1 pb-1.5 border rounded-md font-bold uppercase text-[.8rem];
+    &.success{
+        @apply border-green-800/30 text-green-700;
+    }
+    &.danger{
+        @apply border-red-800/30 text-red-700;
+    }
+    &.info{
+        @apply border-blue-800/50 text-blue-700;
+    }
+    &.warning{
+        @apply border-orange-800/30 text-orange-700;
+    }
+    &.active{
+        @apply border-blue-800/30 text-baseblue;
+    }
+    &.draft{
+        @apply border-gray-800/30 text-gray-700;
+    }
+}
+
+@mixin actionBtns{
+    @apply flex items-center gap-1;
+    >a{
+        @apply inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 shrink-0  outline-none focus-visible:ring-[3px] hover:bg-accent hover:text-accent-foreground  h-8 rounded-md gap-1.5 px-2.5;
+    }
+    >a.online-payment-link{
+        @apply flex items-center justify-center py-[8px] px-[16px] gap-[8px] bg-blue-600 hover:bg-blue-700 text-white rounded-md text-sm;
+    }
+}
+
+.g-action-btns{
+    @include actionBtns;
+}
+
+.status-badge{
+    @apply inline-flex items-center justify-center rounded-md px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 gap-1 transition-[color,box-shadow] overflow-hidden border-transparent bg-gray-50 text-gray-700 border-gray-200;
+    @include simpleBadge;
+}
+.button-blue{
+    @apply bg-baseblue text-white flex items-center justify-center gap-1.5 px-[16px] py-[7px] font-nunito font-semibold rounded-md border border-baseblue hover:bg-blue-600 hover:border-blue-600;
+    &.with-icon{
+        svg{
+            @apply w-6 h-6;
+        }
+    }
+}
+.button-gray-outline{
+    @apply bg-transparent text-heading flex items-center justify-center gap-1.5 px-[16px] py-[7px] font-nunito font-semibold rounded-md border border-slate-400 hover:bg-slate-400;
+    &.with-icon{
+        svg{
+            @apply w-6 h-6;
+        }
+    }
+}
+.action-button-more{
+    @apply p-[8px];
+}
+.so-container{
+    .so-modal, .so-drawer{
+        &:not(hidden){
+            margin-top: unset !important;
+            margin-bottom: unset !important;
+        }
+    }
+}
+
+.so-accordion-holder{
+    .header{
+        @apply grid grid-cols-2 md:grid-cols-[1fr_3fr_1fr_2fr_1fr];
+        .item{
+            @apply py-[16px] px-[24px] text-[0.75rem] text-gray-800 font-bold uppercase;
+            &:last-child{
+                @apply md:text-right;
+            }
+            &:first-child{
+                @apply hidden md:block;
+            }
+        }
+    }
+    .outer-btn{
+        @apply grid grid-cols-2 md:grid-cols-[1fr_3fr_1fr_2fr_1fr] w-full bg-slate-200;
+        .item{
+            @apply py-[12px] px-[24px] text-[1rem] text-heading font-bold text-left capitalize;
+            &:first-child{
+                @apply hidden md:block;
+            }
+            &:last-child{
+                @apply md:text-right;
+                span{
+                    @apply flex items-center md:justify-end text-slate-500;
+                }
+            }
+            &:has(.icon){
+                @apply flex items-center justify-start gap-1;
+
+            }
+            .icon{
+                @apply text-gray-400 mt-1;
+            }
+        }
+    }
+    .inner-btn{
+        @apply grid grid-cols-2 md:grid-cols-[1fr_3fr_1fr_2fr_1fr] w-full border-b border-[#F8FAFC] bg-white;
+        .item{
+            @apply py-[12px] px-[24px] text-[1rem] text-[#475569] text-left;
+            &:first-child{
+                @apply hidden md:block;
+            }
+            &:nth-child(2){
+                @apply pl-[24px] md:pl-[32px] font-bold text-[#334155];
+            }
+            &:last-child{
+                @apply md:text-right;
+                span{
+                    @apply flex items-center md:justify-end text-slate-400;
+                }
+            }
+            &:has(.icon){
+                @apply flex items-center justify-start gap-1;
+
+            }
+            .icon{
+                @apply text-gray-300 mt-1;
+            }
+        }
+    }
+    .inner-body{
+        @apply grid grid-cols-[1fr_2fr_1fr] grid-rows-2 md:grid-rows-1 md:grid-cols-[1fr_3fr_1fr_2fr_1fr] w-full border-b border-[#F8FAFC] bg-white;
+        .item{
+            @apply py-[12px] px-[24px] text-[.95rem] text-[#94A3B8] text-left;
+            .bank-title{
+                @apply pl-[10%] font-semibold text-baseblue relative text-[1rem];
+                &:before{
+                    @apply content-[''] absolute left-[5%] top-1/2 -translate-y-[45%] w-[4px] h-[4px] bg-slate-300 rounded-full;
+                }
+            }
+            &:last-child{
+                @apply md:text-right;
+                span{
+                    @apply flex items-center md:justify-end text-slate-300 cursor-pointer;
+                }
+                ul{
+                    @apply text-[#475569];
+                }
+            }
+            &:has(.icon){
+                @apply flex items-center justify-start gap-1;
+
+            }
+            .icon{
+                @apply text-gray-400 mt-1;
+            }
+        }
+    }
+}
+
+.so-dropdown-holder{
+    ul{
+        li{
+            @apply relative;
+            a{
+                @apply text-sm font-semibold pl-14 py-2 flex items-center justify-between hover:bg-gray-50;
+                &::before{
+                    @apply content-[''] absolute left-8 top-1/2 -translate-y-1/2 w-[4px] h-[4px] bg-sidebarborder rounded-full;
+                }
+                .icon{
+                    @apply p-1 text-baseblue absolute w-9 h-full right-0 top-0 flex items-center justify-center;
+                }
+                &.active{
+                    @apply bg-sidebaractive;
+                    .icon{
+                        @apply bg-gray-300;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.dashboard{
+    .search-input{
+        @apply  flex h-9 min-w-0 rounded-md border px-3 py-1 text-base transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm focus-visible:ring-[1px] pl-10 w-48 lg:w-80 bg-gray-50 border-gray-200 placeholder:text-gray-500;
+    }
+}
+.pagination{
+    .paging_simple_numbers{
+        @apply flex items-center justify-end gap-1;
+        >span{
+            @apply flex items-center justify-end gap-1;
+            a{
+                &:hover{
+                    @apply bg-primary/90 text-white;
+                }
+            }
+        }
+    }
+    a{
+        @apply text-gray-500 cursor-pointer w-7 h-7 rounded-[50%] flex items-center justify-center text-sm;
+        &.current{
+            @apply bg-primary text-white;
+        }
+        &.disabled{
+            @apply text-gray-300 cursor-not-allowed;
+        }
+    }
+}
+.table-holder{
+    .dataTables_empty{
+        @apply text-center;
+    }
+    @apply border border-gray-200 rounded-lg overflow-hidden w-full mx-auto;
+    table{
+        @apply w-full text-sm;
+        thead{
+            @apply [&_tr]:border-b bg-gray-50 sticky top-0;
+            th{
+                @apply h-10 px-2 text-left align-middle text-gray-700 text-[13px] font-nunito font-bold whitespace-nowrap w-12;
+                &.checkbox-th{
+                    @apply pr-0 translate-y-[1px];
+                }
+                &.show_sort{
+                    @apply cursor-pointer relative;
+                    &:after{
+                        @apply content-['\25BC'] absolute right-0 top-[47%] text-[.6em] leading-[9px] opacity-30;
+                    }
+                    &:before{
+                        @apply content-['\25B2'] absolute right-0 top-[28%] text-[.6em] leading-[9px] opacity-30;
+                    }
+                    &.sorting_desc{
+                        &:after{
+                            @apply opacity-70;
+                        }
+                    }
+                    &.sorting_asc{
+                        &:before{
+                            @apply opacity-70;
+                        }
+                    }
+                }
+            }
+        }
+        tbody{
+            tr{
+                @apply border-b transition-colors hover:bg-gray-50 cursor-pointer;
+                &:last-child{
+                    @apply border-0;
+                }
+                td{
+                    @apply p-2 align-middle whitespace-nowrap;
+                    &.checkbox-td{
+                        @apply pr-0 translate-y-[1px];
+                    }
+                    .simple-badge{
+                        @apply inline-flex items-center justify-center rounded-md border px-2 py-0.5 text-xs w-fit whitespace-nowrap shrink-0 gap-1 transition-[color,box-shadow] overflow-hidden bg-gray-50 text-gray-700 border-gray-200 font-medium;
+                        @include simpleBadge;
+                    }
+                    .status-badge{
+                        @apply inline-flex items-center justify-center rounded-md px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 gap-1 transition-[color,box-shadow] overflow-hidden border-transparent bg-gray-50 text-gray-700 border-gray-200;
+                        @include simpleBadge;
+                    }
+                    .action-btns{
+                        @include actionBtns;
+                    }
+
+                }
+            }
+        }
+        tfoot{
+            @apply [&_tr]:border-t bg-gray-100 sticky bottom-0;
+            th{
+                @apply h-10 px-2 text-left align-middle text-gray-700 text-[13px] font-nunito font-bold whitespace-nowrap w-12;
+                &.success{
+                    @apply text-green-600;
+                }
+                &.danger{
+                    @apply text-red-600;
+                }
+
+            }
+        }
+    }
+}
+
+.table-holder-half{
+    .dataTables_empty{
+        @apply text-center;
+    }
+    @apply border border-gray-200 rounded-lg overflow-hidden;
+    .dt-buttons{
+        @apply hidden;
+    }
+    table{
+        @apply w-full text-sm;
+        thead{
+            @apply [&_tr]:border-b bg-gray-50 sticky top-0;
+            th{
+                @apply h-10 px-2 text-left align-middle text-gray-700 font-nunito font-medium whitespace-nowrap w-12;
+                &.checkbox-th{
+                    @apply pr-0 translate-y-[1px];
+                }
+            }
+        }
+        tbody{
+            tr{
+                @apply border-b transition-colors hover:bg-gray-50 cursor-pointer;
+                &:last-child{
+                    @apply border-0;
+                }
+                td{
+                    @apply p-2 align-middle whitespace-nowrap;
+                    .simple-badge{
+                        @apply inline-flex items-center justify-center rounded-md border px-2 py-0.5 text-xs w-fit whitespace-nowrap shrink-0 gap-1 transition-[color,box-shadow] overflow-hidden bg-gray-50 text-gray-700 border-gray-200 font-medium;
+                        @include simpleBadge;
+                    }
+                    .status-badge{
+                        @apply inline-flex items-center justify-center rounded-md px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 gap-1 transition-[color,box-shadow] overflow-hidden border-transparent bg-gray-50 text-gray-700 border-gray-200;
+                        @include simpleBadge;
+                    }
+                    .action-btns{
+                        @include actionBtns;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.accordion-holder{
+    ul{
+        @apply bg-muted text-muted-foreground min-h-9 rounded-xl p-[3px] flex flex-wrap items-center justify-between gap-2 w-full mb-6;
+        li.accordion-li{
+            @apply flex-1;
+            button.accordion-btn{
+                @apply capitalize w-full text-foreground inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-xl border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50;
+
+            }
+            button.active{
+                @apply capitalize w-full bg-card text-foreground inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-xl border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50;
+            }
+        }
+    }
+}
+.a{
+    color: #ededed;
+}
+
+.table-holder-secondary{
+    .dataTables_empty{
+        @apply text-center;
+    }
+    @apply overflow-hidden w-full mx-auto;
+    table{
+        @apply w-full text-sm;
+        thead{
+            @apply [&_tr]:border-b sticky top-0;
+            th{
+                @apply h-10 px-2 text-left align-middle text-gray-700 text-[13px] font-medium font-nunito whitespace-nowrap w-12;
+                &.checkbox-th{
+                    @apply pr-0 translate-y-[1px];
+                }
+            }
+        }
+        tbody{
+            tr{
+                @apply border-b transition-colors hover:bg-gray-50 cursor-pointer;
+                &:last-child{
+                    @apply border-0;
+                }
+                td{
+                    @apply p-2 align-middle whitespace-nowrap;
+                    &.checkbox-td{
+                        @apply pr-0 translate-y-[1px];
+                    }
+                    .simple-badge{
+                        @apply inline-flex items-center justify-center rounded-md border px-2 py-0.5 text-xs w-fit whitespace-nowrap shrink-0 gap-1 transition-[color,box-shadow] overflow-hidden bg-gray-50 text-gray-700 border-gray-200 font-medium;
+                        @include simpleBadge;
+                    }
+                    .status-badge{
+                        @apply inline-flex items-center justify-center rounded-md px-2 py-0.5 text-xs font-medium w-fit whitespace-nowrap shrink-0 gap-1 transition-[color,box-shadow] overflow-hidden border-transparent bg-gray-50 text-gray-700 border-gray-200;
+                        @include simpleBadge;
+                    }
+                    .action-btns{
+                        @include actionBtns;
+                    }
+
+                }
+            }
+        }
+    }
+}
+
+
+#invoicesModal{
+    .item{
+        @apply px-3 py-2 grid grid-cols-12 gap-2 items-center;
+        .input{
+            @apply bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-0 focus:border-blue-600 block w-full p-2.5 placeholder:text-gray-400;
+        }
+        .remove-item{
+            @apply inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 outline-none hover:bg-accent rounded-md gap-1.5 p-2.5 text-gray-400 hover:text-red-600;
+        }
+    }
+}
+
+#assignStudentsModal{
+    .override-field{
+        @apply bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-0 focus:border-blue-600 w-full p-2.5 placeholder:text-gray-400;
+    }
+}
+
+#exchangeRateModal{
+    #datepicker-custom{
+        .shadow-lg{
+            @apply shadow-[unset] border ;
+        }
+    }
+}
+
+.select2-container--default{
+    .select2-selection--multiple{
+        @apply bg-gray-50 border-gray-300 text-gray-900 rounded-lg min-h-[37px];
+    }
+    &.select2-container--focus {
+        .select2-selection--multiple{
+            @apply border-blue-600;
+        }
+    }
+}
+
+
+.so-new-modal{
+    h3{
+        @apply text-[1.15rem] font-bold text-gray-700 py-4 px-2 h-16;
+    }
+    .cross-btn{
+        @apply absolute top-6 right-8 text-gray-900 hover:text-gray-600 transition;
+    }
+    .content-holder{
+        @apply grid grid-cols-[38%_62%] min-h-[552px];
+        .tabs-holder{
+            button{
+                @apply w-full flex items-center justify-start gap-2 text-[.95rem] text-gray-900 p-3 rounded-br-xl border-b border-gray-400 hover:bg-gray-100 hover:rounded-xl transition;
+                &[aria-selected="true"]{
+                    @apply bg-gray-100 text-baseblue border-baseblue border-y-2 rounded-xl font-bold shadow-[-2px_2px_2px_0_rgba(0,0,0,0.12)];
+                }
+            }
+        }
+        .left{
+            @apply pr-6 border-r border-slate-100;
+        }
+        .right{
+            @apply bg-slate-100 px-8 py-4 mt-16;
+            .btns-holder{
+                @apply flex flex-col-reverse sm:flex-row sm:justify-end gap-2 sm:gap-4 mt-4;
+            }
+        }
+    }
+}
+
+.input-holder{
+    label{
+        @apply text-[1rem] text-gray-900 mb-1 block;
+    }
+    select, input{
+        @apply bg-white border-[.5px] border-gray-400 py-4 px-6 w-full text-[.95rem] text-gray-700 rounded-lg focus:ring-0 focus:border-blue-600;
+    }
+
+    textarea{
+        @apply bg-white w-full shadow-[0_0_0_1px_#E7E5E4] border-none rounded-lg min-h-24 py-3 px-5 text-[.95rem] text-gray-700 placeholder:text-gray-300;
+    }
+}
+
+
+.main-header{
+    @apply pt-8 px-4 pb-2 flex items-center justify-between gap-2 flex-wrap border-b border-gray-400;
+    h2{
+        @apply text-gray-950 text-[1.25rem] font-bold;
+    }
+    .btns-holder{
+        @apply flex items-center justify-end gap-2;
+    }
+}
+
+.main-filter{
+    @apply flex items-center justify-start gap-2 mt-4 mb-8 px-4;
+    .status-filter{
+        select{
+            @apply border-none text-gray-950 font-bold text-[1rem];
+        }
+    }
+    .divider{
+        @apply w-[1px] h-[16px] bg-gray-400 mx-4;
+    }
+    .time-filter{
+        @apply border rounded-lg border-slate-400 bg-slate-200  text-[.95rem] font-bold pl-12 pr-1 relative;
+        &:before{
+            @apply content-['Date:'] absolute top-1/2 -translate-y-1/2 left-3 text-gray-800;
+            }
+        select{
+            @apply border-none bg-transparent pr-2 text-baseblue;
+
+        }
+    }
+}
+
+.main-body{
+    .new-table-holder{
+        .dataTables_empty{
+            @apply text-center;
+        }
+        @apply w-full mx-auto;
+        table{
+            @apply w-full text-sm;
+            th{
+                @apply sticky top-0 z-10 bg-gray-200 py-2 px-3 border-y border-gray-400 text-[0.9rem] font-bold uppercase text-gray-600 text-left;
+                input[type="checkbox"]{
+                    @apply rounded-sm border-gray-400;
+                }
+            }
+            tbody{
+                tr{
+                    @apply hover:bg-gray-50 cursor-pointer;
+                }
+                td{
+                    @apply py-2 px-3 border-y border-gray-400 text-[0.9rem] text-gray-950;
+                    input[name="item"]{
+                        @apply rounded-sm border-gray-400;
+                    }
+                    .title{
+                        @apply text-baseblue font-bold;
+                    }
+                    .subtitle{
+                        @apply text-[.85rem];
+                    }
+                    .term{
+                        @apply text-[.85rem] uppercase;
+                    }
+                    .amount{
+                        @apply font-bold;
+                    }
+                    .assigned{
+                        @apply flex items-center gap-2 text-gray-700;
+                        .icon{
+                            @apply text-gray-400
+                        }
+                    }
+                    .new-status-badge{
+                        @include newBadge;
+                    }
+                }
+            }
+        }
+    }
+}

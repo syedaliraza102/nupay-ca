@@ -1,0 +1,57 @@
+{
+  "_alpine-BkKOMYu4.js": {
+    "file": "assets/alpine-BkKOMYu4.js",
+    "name": "alpine"
+  },
+  "_flowbite-C8NPfARV.js": {
+    "file": "assets/flowbite-C8NPfARV.js",
+    "name": "flowbite",
+    "imports": [
+      "_vendor-8cbvuIf6.js"
+    ]
+  },
+  "_lucide-Da7iy9FI.js": {
+    "file": "assets/lucide-Da7iy9FI.js",
+    "name": "lucide"
+  },
+  "_vendor-8cbvuIf6.js": {
+    "file": "assets/vendor-8cbvuIf6.js",
+    "name": "vendor"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-ChVfAqlo.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/css/flowbite.css": {
+    "file": "assets/flowbite-tn0RQdqM.css",
+    "src": "resources/css/flowbite.css",
+    "isEntry": true,
+    "names": [
+      "flowbite.css"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-UG9iDmQn.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "_vendor-8cbvuIf6.js",
+      "_alpine-BkKOMYu4.js",
+      "_lucide-Da7iy9FI.js",
+      "_flowbite-C8NPfARV.js"
+    ]
+  },
+  "resources/scss/style.scss": {
+    "file": "assets/style-Dg0TNF3K.css",
+    "src": "resources/scss/style.scss",
+    "isEntry": true,
+    "names": [
+      "style.css"
+    ]
+  }
+}
